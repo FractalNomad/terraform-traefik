@@ -117,9 +117,6 @@ locals {
       local.otel_metrics_config != null ? { otlp = local.otel_metrics_config } : {}
     )
 
-    # Tracing configuration (OpenTelemetry)
-    tracing = local.otel_tracing_config != null ? local.otel_tracing_config : null
-
     # Logging configuration
     logs = {
       general = {
@@ -146,5 +143,9 @@ locals {
   }
 
   # Merge base values with user-provided additional values
-  helm_values = merge(local.base_helm_values, var.additional_helm_values)
+  helm_values = merge (
+    local.base_helm_values,
+    local.otel_tracing_config != null ? { tracing = local.otel_tracing_config } : {},
+    var.additional_helm_values
+  )
 }
