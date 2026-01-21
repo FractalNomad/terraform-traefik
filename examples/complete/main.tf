@@ -13,7 +13,7 @@ provider "kubectl" {
 }
 
 module "traefik" {
-  source = "../.."
+  source = "../../traefik"
 
   # Release configuration
   release_name  = "traefik"

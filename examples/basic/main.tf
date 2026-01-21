@@ -13,7 +13,7 @@ provider "kubectl" {
 }
 
 module "traefik" {
-  source = "../.."
+  source = "../../traefik"
 
   namespace     = "traefik"
   chart_version = "33.2.1"

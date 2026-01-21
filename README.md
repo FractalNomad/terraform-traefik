@@ -418,7 +418,7 @@ module "traefik" {
 | additional_services | Map of additional LoadBalancer services | `map(object)` | `{}` | no |
 | additional_helm_values | Additional Helm values to merge | `any` | `{}` | no |
 
-See [variables.tf](./variables.tf) for the complete list of inputs.
+See [variables.tf](./traefik/variables.tf) for the complete list of inputs.
 
 ## Outputs
 
